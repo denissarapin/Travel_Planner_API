@@ -1,0 +1,604 @@
+{
+  "info": {
+    "name": "Travel Planner API",
+    "_postman_id": "b1e8b1c1-9c1d-4d3e-93f2-travelplannerapi",
+    "description": "Postman collection for testing Travel Planner API endpoints and common business rules.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8000/api"
+    },
+    {
+      "key": "project_id",
+      "value": "1"
+    },
+    {
+      "key": "first_place_id",
+      "value": "1"
+    },
+    {
+      "key": "second_place_id",
+      "value": "2"
+    },
+    {
+      "key": "delete_project_id",
+      "value": "2"
+    },
+    {
+      "key": "external_id_1",
+      "value": "16568"
+    },
+    {
+      "key": "external_id_2",
+      "value": "4"
+    },
+    {
+      "key": "invalid_external_id",
+      "value": "999999999"
+    }
+  ],
+  "item": [
+    {
+      "name": "Core flow",
+      "item": [
+        {
+          "name": "Create project with places",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 201', function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "const data = pm.response.json();",
+                  "pm.collectionVariables.set('project_id', data.id);",
+                  "",
+                  "if (data.places && data.places.length > 0) {",
+                  "    pm.collectionVariables.set('first_place_id', data.places[0].id);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Chicago trip\",\n  \"description\": \"Museum places I want to visit\",\n  \"start_date\": \"2026-07-10\",\n  \"places\": [\n    {\n      \"external_id\": {{external_id_1}},\n      \"notes\": \"Visit first\"\n    }\n  ]\n}"
+            },
+            "url": "{{base_url}}/projects/"
+          }
+        },
+        {
+          "name": "List projects",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/projects/"
+          }
+        },
+        {
+          "name": "Get project",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Project has places array', function () {",
+                  "    const data = pm.response.json();",
+                  "    pm.expect(data.places).to.be.an('array');",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/projects/{{project_id}}/"
+          }
+        },
+        {
+          "name": "Update project",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Updated Chicago trip\",\n  \"description\": \"Updated project description\"\n}"
+            },
+            "url": "{{base_url}}/projects/{{project_id}}/"
+          }
+        },
+        {
+          "name": "Replace project info",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Chicago trip\",\n  \"description\": \"Museum places I want to visit\",\n  \"start_date\": \"2026-07-10\"\n}"
+            },
+            "url": "{{base_url}}/projects/{{project_id}}/"
+          }
+        },
+        {
+          "name": "List project places",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/projects/{{project_id}}/places/"
+          }
+        },
+        {
+          "name": "Get project place",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/projects/{{project_id}}/places/{{first_place_id}}/"
+          }
+        },
+        {
+          "name": "Add second place to project",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 201', function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "const data = pm.response.json();",
+                  "pm.collectionVariables.set('second_place_id', data.id);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"external_id\": {{external_id_2}},\n  \"notes\": \"Visit second\"\n}"
+            },
+            "url": "{{base_url}}/projects/{{project_id}}/places/"
+          }
+        },
+        {
+          "name": "Update place notes",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Notes were updated', function () {",
+                  "    const data = pm.response.json();",
+                  "    pm.expect(data.notes).to.eql('Updated place notes');",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"notes\": \"Updated place notes\"\n}"
+            },
+            "url": "{{base_url}}/projects/{{project_id}}/places/{{first_place_id}}/"
+          }
+        },
+        {
+          "name": "Replace place data",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"notes\": \"Visit first in the morning\",\n  \"visited\": false\n}"
+            },
+            "url": "{{base_url}}/projects/{{project_id}}/places/{{first_place_id}}/"
+          }
+        },
+        {
+          "name": "Mark first place as visited",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Place is visited', function () {",
+                  "    const data = pm.response.json();",
+                  "    pm.expect(data.visited).to.eql(true);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"visited\": true\n}"
+            },
+            "url": "{{base_url}}/projects/{{project_id}}/places/{{first_place_id}}/"
+          }
+        },
+        {
+          "name": "Mark second place as visited",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Place is visited', function () {",
+                  "    const data = pm.response.json();",
+                  "    pm.expect(data.visited).to.eql(true);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"visited\": true\n}"
+            },
+            "url": "{{base_url}}/projects/{{project_id}}/places/{{second_place_id}}/"
+          }
+        },
+        {
+          "name": "Get completed project",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Project is completed', function () {",
+                  "    const data = pm.response.json();",
+                  "    pm.expect(data.completed).to.eql(true);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/projects/{{project_id}}/"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Validation cases",
+      "item": [
+        {
+          "name": "Cannot add duplicate place to same project",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 400', function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"external_id\": {{external_id_1}},\n  \"notes\": \"Duplicate place\"\n}"
+            },
+            "url": "{{base_url}}/projects/{{project_id}}/places/"
+          }
+        },
+        {
+          "name": "Cannot add invalid external place",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 400', function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"external_id\": {{invalid_external_id}},\n  \"notes\": \"Invalid place\"\n}"
+            },
+            "url": "{{base_url}}/projects/{{project_id}}/places/"
+          }
+        },
+        {
+          "name": "Cannot create project without places",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 400', function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Empty project\",\n  \"description\": \"This request should fail\",\n  \"places\": []\n}"
+            },
+            "url": "{{base_url}}/projects/"
+          }
+        },
+        {
+          "name": "Cannot delete project with visited places",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 400', function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{base_url}}/projects/{{project_id}}/"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Delete flow",
+      "item": [
+        {
+          "name": "Create project for delete test",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 201', function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "const data = pm.response.json();",
+                  "pm.collectionVariables.set('delete_project_id', data.id);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Delete test project\",\n  \"description\": \"Project without visited places\",\n  \"start_date\": \"2026-08-01\",\n  \"places\": [\n    {\n      \"external_id\": {{external_id_1}},\n      \"notes\": \"Not visited\"\n    }\n  ]\n}"
+            },
+            "url": "{{base_url}}/projects/"
+          }
+        },
+        {
+          "name": "Delete project without visited places",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 204', function () {",
+                  "    pm.response.to.have.status(204);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{base_url}}/projects/{{delete_project_id}}/"
+          }
+        }
+      ]
+    }
+  ]
+}
