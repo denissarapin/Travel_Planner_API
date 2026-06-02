@@ -236,17 +236,15 @@ GET /api/projects/1/places/?ordering=title
 
 ## Postman Collection
 
-A Postman collection is included:
+A Postman collection is included in the repository:
 
-```text
-postman/Travel_Planner_API.postman_collection.json
-```
+[Postman collection](postman/Travel_Planner_API.postman_collection.json)
 
 To use it:
 
 1. Open Postman
 2. Click `Import`
-3. Select the collection file
+3. Select `postman/Travel_Planner_API.postman_collection.json`
 4. Start the Django server
 5. Run the collection
 
@@ -265,12 +263,6 @@ The collection covers the main CRUD endpoints and common validation cases.
 
 ```bash
 python manage.py check
-```
-
-If tests are available:
-
-```bash
-python manage.py test
 ```
 
 ## Notes
