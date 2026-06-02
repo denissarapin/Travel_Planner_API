@@ -20,6 +20,7 @@ A project contains places imported from the Art Institute of Chicago API. Users 
 * Create a project with places in one request
 * Add places to an existing project
 * Validate places using the Art Institute of Chicago API
+* Cache successful Art Institute of Chicago API responses
 * Add and update notes for project places
 * Mark places as visited
 * Automatically mark a project as completed when all places are visited
@@ -234,6 +235,13 @@ GET /api/projects/1/places/?search=Water
 GET /api/projects/1/places/?ordering=title
 ```
 
+## Caching
+
+Successful responses from the Art Institute of Chicago API are cached for 1 hour using Django's local memory cache.
+
+This reduces repeated external API calls when the same `external_id` is validated more than once.
+
+
 ## Postman Collection
 
 A Postman collection is included in the repository:
@@ -270,3 +278,4 @@ python manage.py check
 * SQLite database file `db.sqlite3` is not committed
 * No authentication is required
 * Only fields required by the assessment are exposed in API responses
+* Successful Art Institute API responses are cached for 1 hour
