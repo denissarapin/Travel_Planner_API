@@ -246,7 +246,7 @@ This reduces repeated external API calls when the same `external_id` is validate
 
 A Postman collection is included in the repository:
 
-[Postman collection](postman/Travel_Planner_API.postman_collection.json)
+[Postman collection](Postman/Travel_Planner_API.postman_collection.json)
 
 To use it:
 
