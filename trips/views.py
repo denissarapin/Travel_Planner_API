@@ -15,6 +15,10 @@ from trips.serializers import (
 
 class TravelProjectListCreateView(generics.ListCreateAPIView):
     queryset = TravelProject.objects.prefetch_related("places")
+    filterset_fields = ["completed"]
+    search_fields = ["name", "description"]
+    ordering_fields = ["id", "name", "start_date"]
+    ordering = ["id"]
 
     def get_serializer_class(self):
         if self.request.method == "POST":
@@ -72,6 +76,11 @@ class TravelProjectDetailView(generics.RetrieveUpdateDestroyAPIView):
 
 
 class ProjectPlaceListCreateView(generics.ListCreateAPIView):
+    filterset_fields = ["visited"]
+    search_fields = ["title", "notes"]
+    ordering_fields = ["id", "title"]
+    ordering = ["id"]
+
     def get_project(self):
         return generics.get_object_or_404(
             TravelProject,
